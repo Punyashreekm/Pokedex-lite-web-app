@@ -1,21 +1,25 @@
 import { Search, Heart, LogIn, LogOut } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useAuth } from '../context/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
 
-export default function Navbar({ searchTerm, setSearchTerm, showFavorites, setShowFavorites }) {
+export default function Navbar({ searchTerm, setSearchTerm }) {
   const favorites = useSelector(state => state.favorites.favorites);
   const { user, loginWithProvider, logout, isAuthenticating } = useAuth();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const showFavorites = pathname === '/favorites';
 
   return (
     <nav className="sticky top-0 z-40 w-full glass-panel border-b border-slate-200/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
+          <Link to="/" className="flex-shrink-0 outline-none">
           <motion.div 
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="flex items-center gap-2 flex-shrink-0 cursor-pointer" 
-            onClick={() => setShowFavorites(false)}
+            className="flex items-center gap-2 cursor-pointer" 
           >
             <div className="bg-red-500 w-8 h-8 rounded-full border-2 border-slate-300 flex items-center justify-center relative overflow-hidden shadow-lg">
               <div className="absolute top-0 left-0 w-full h-1/2 bg-red-500"></div>
@@ -27,6 +31,7 @@ export default function Navbar({ searchTerm, setSearchTerm, showFavorites, setSh
               Pokédex Lite
             </span>
           </motion.div>
+          </Link>
 
           <div className="flex flex-1 items-center justify-center px-6 max-w-lg">
             <div className="w-full relative group">
@@ -47,7 +52,8 @@ export default function Navbar({ searchTerm, setSearchTerm, showFavorites, setSh
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => setShowFavorites(!showFavorites)}
+              type="button"
+              onClick={() => navigate(showFavorites ? '/' : '/favorites')}
               className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 ${showFavorites ? 'bg-rose-100 text-rose-600 border border-rose-300' : 'text-slate-600 hover:bg-slate-100 border border-transparent hover:border-slate-200'}`}
             >
               <Heart size={20} className={showFavorites ? 'fill-rose-500' : ''} />

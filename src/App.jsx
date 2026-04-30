@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import TypeFilter from './components/TypeFilter';
 import PokemonList from './components/PokemonList';
@@ -6,19 +7,16 @@ import PokemonModal from './components/PokemonModal';
 import { motion, AnimatePresence } from 'framer-motion';
 
 function App() {
+  const { pathname } = useLocation();
+  const showFavorites = pathname === '/favorites';
+
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedType, setSelectedType] = useState(null);
-  const [showFavorites, setShowFavorites] = useState(false);
   const [selectedPokemon, setSelectedPokemon] = useState(null);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 font-sans selection:bg-rose-500/30">
-      <Navbar 
-        searchTerm={searchTerm} 
-        setSearchTerm={setSearchTerm} 
-        showFavorites={showFavorites} 
-        setShowFavorites={setShowFavorites} 
-      />
+      <Navbar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
       
       {/* Decorative background element */}
       <div className="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none -z-10">

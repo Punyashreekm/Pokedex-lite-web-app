@@ -27,7 +27,15 @@ const favoritesSlice = createSlice({
       if (index >= 0) {
         state.favorites.splice(index, 1);
       } else {
-        state.favorites.push({ name: pokemon.name, url: `https://pokeapi.co/api/v2/pokemon/${pokemon.name}` });
+        const listUrl = pokemon.url?.trim();
+        const url =
+          listUrl && /\/pokemon\/\d+/.test(listUrl)
+            ? listUrl
+            : `https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(pokemon.name)}/`;
+        const idMatch = url.match(/\/pokemon\/(\d+)/);
+        const entry = { name: pokemon.name, url };
+        if (idMatch) entry.id = parseInt(idMatch[1], 10);
+        state.favorites.push(entry);
       }
       
       try {
